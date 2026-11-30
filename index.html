@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKUYA AI LABO 紹介動画</title>
+<meta name="description" content="AIアニメで物語をかたちに｜AIアニメ動画・キャラクターデザインの SAKUYA AI LABO 紹介動画">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAKUYA AI LABO 紹介動画">
+<meta property="og:description" content="AIアニメで物語をかたちに｜タップするとすぐ再生されます">
+<meta property="og:url" content="https://sakuya0515.github.io/sakuya-ai-labo-video/">
+<meta property="og:image" content="https://sakuya0515.github.io/sakuya-ai-labo-video/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg: #F7F5F2; --text: #5E554D; --sub: #8C8278; --accent: #3E8FC9; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 20px 16px 28px;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    letter-spacing: 0.06em;
+  }
+  .player {
+    position: relative;
+    height: min(80svh, 900px); aspect-ratio: 9 / 16; max-width: 100%;
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(14, 42, 68, 0.15);
+    background: #000;
+  }
+  video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .play {
+    position: absolute; inset: 0; border: 0; cursor: pointer;
+    background: rgba(14, 42, 68, 0.18);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play span {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  .play span::after {
+    content: ""; margin-left: 6px;
+    border-left: 26px solid var(--accent);
+    border-top: 16px solid transparent; border-bottom: 16px solid transparent;
+  }
+  .play.hidden { display: none; }
+  h1 { font-weight: 500; font-size: 22px; letter-spacing: 0.08em; }
+  p { color: var(--sub); font-size: 14px; text-align: center; line-height: 1.8; }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="player">
+    <video id="v" src="labo.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+    <button class="play" id="p" aria-label="再生"><span></span></button>
+  </div>
+  <h1>SAKUYA AI LABO</h1>
+  <p>AIアニメ動画　キャラクターデザイン<br><a href="https://sakuyalabo.com">sakuyalabo.com</a></p>
+<script>
+  const v = document.getElementById("v");
+  const p = document.getElementById("p");
+  p.addEventListener("click", () => {
+    p.classList.add("hidden");
+    v.controls = true;
+    v.play();
+  });
+  v.addEventListener("ended", () => { v.controls = false; p.classList.remove("hidden"); });
+</script>
+</body>
+</html>
